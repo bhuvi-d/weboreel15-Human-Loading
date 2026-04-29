@@ -17,6 +17,7 @@ export default function NeuralBackground() {
     let mouse = { x: 0, y: 0 };
 
     const resize = () => {
+      if (!canvas) return;
       canvas.width = window.innerWidth;
       canvas.height = window.innerHeight;
       init();
@@ -31,8 +32,9 @@ export default function NeuralBackground() {
       color: string;
 
       constructor() {
-        this.x = Math.random() * canvas.width;
-        this.y = Math.random() * canvas.height;
+        // Use non-null assertion as we've already checked canvas exists
+        this.x = Math.random() * canvas!.width;
+        this.y = Math.random() * canvas!.height;
         this.vx = (Math.random() - 0.5) * 0.4;
         this.vy = (Math.random() - 0.5) * 0.4;
         this.size = Math.random() * 1.5;
@@ -40,6 +42,7 @@ export default function NeuralBackground() {
       }
 
       update() {
+        if (!canvas) return;
         this.x += this.vx;
         this.y += this.vy;
 
@@ -66,6 +69,7 @@ export default function NeuralBackground() {
     }
 
     const init = () => {
+      if (!canvas) return;
       particles = [];
       const count = Math.floor((canvas.width * canvas.height) / 18000);
       for (let i = 0; i < count; i++) {
@@ -74,6 +78,7 @@ export default function NeuralBackground() {
     };
 
     const animate = () => {
+      if (!ctx || !canvas) return;
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       particles.forEach((p, i) => {
         p.update();
